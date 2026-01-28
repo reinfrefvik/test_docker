@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { API_VERSION, HealthResponse } from 'shared'
 
 function App() {
-  const [result, setResult] = useState(`Click the button to check backend connection (API v${API_VERSION})`)
+  const [result, setResult] = useState(`Click the button to check backend connection`)
 
   const checkBackend = async () => {
     try {
@@ -15,11 +15,17 @@ function App() {
   }
 
   return (
-    <div style={{ padding: '2rem', fontFamily: 'sans-serif' }}>
-      <h1>Frontend</h1>
-      <button onClick={checkBackend}>Check Backend</button>
-      <div style={{ marginTop: '1rem', padding: '1rem', background: '#f0f0f0' }}>
+    <div className="p-8 font-sans">
+      <h1 className="text-2xl font-bold mb-4">Frontend</h1>
+      <button onClick={checkBackend} className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+        Check Backend
+      </button>
+      <div className="mt-4 p-4 bg-gray-100 rounded">
         {result}
+      </div>
+
+      <div className="mt-4 p-4 bg-gray-100 rounded">
+        constant: {API_VERSION}
       </div>
     </div>
   )
