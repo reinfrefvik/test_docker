@@ -2,7 +2,9 @@
   "name": "monorepo",
   "private": true,
   "workspaces": [
-    "packages/*"
+    "backend",
+    "frontend",
+    "shared"
   ],
   "scripts": {
     "dev": "npm run backend & npm run frontend",
